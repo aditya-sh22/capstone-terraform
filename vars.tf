@@ -19,6 +19,12 @@ variable "client_secret" {
   sensitive   = true
 }
 
+variable "admin_pass" {
+    description = "Admin password for the virtual machine."
+    type        = string
+    sensitive   = true
+}
+
 
 
 

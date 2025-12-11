@@ -96,7 +96,7 @@ resource "azurerm_virtual_machine" "vm1" {
   os_profile {
     computer_name  = "hostname"
     admin_username = "aditya"
-    admin_password = "Password@12345"
+    admin_password = var.admin_pass
   }
   os_profile_linux_config {
     disable_password_authentication = false
@@ -108,7 +108,7 @@ resource "azurerm_virtual_machine" "vm1" {
       type        = "ssh"
       host        = azurerm_public_ip.pip.ip_address
       user        = "aditya"
-      password    = "Password@12345"
+      password    = var.admin_pass
     }
 
   provisioner "file" {
