@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mysql:
+    container_name: mysql
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: RootPass@123
+      MYSQL_DATABASE: employees
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - /tmp/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+
+  flaskapp:
+    container_name: flaskapp
+    image: manofsteel18/flaskapp:latest
+    restart: always
+    ports:
+      - "80:5000"
+    environment:
+      DBHOST: mysql
+      DBPORT: 3306
+      DBUSER: root
+      DBPWD: RootPass@123
+      DATABASE: employees
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
